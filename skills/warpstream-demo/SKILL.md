@@ -1,9 +1,12 @@
 ---
 name: warpstream-demo
 description: Install the WarpStream CLI and run a local WarpStream cluster with `warpstream demo` (synthetic data flowing) or `warpstream playground` (empty cluster to build against); orient the user, troubleshoot startup problems and stop it cleanly. Use when the user wants to try, run, start, install or stop WarpStream locally, or hits errors starting the demo or playground.
+allowed-tools: Bash(uname -sm), Bash(which warpstream), Bash(warpstream version), Bash(*/.warpstream/warpstream version), Bash(warpstream demo -h), Bash(warpstream playground -h), Bash(lsof -nP *), Bash(ss -ltnp), Bash(warpstream kcmd -type diagnose-connection *), Bash(warpstream kcmd --type fetch *), Bash(pgrep -lf *), Bash(date), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
 ---
 
 # Run WarpStream locally
+
+Where facts come from, in order: (1) the `warpstream-docs` MCP server (`search`, then `fetch` with the result's `id` or a docs URL as `id`); (2) warpstream.com (WebFetch a page, or WebSearch with `site:warpstream.com`) when the docs don't cover it; (3) your own knowledge only as a last resort, flagged as possibly out of date.
 
 `warpstream demo` and `warpstream playground` both sign up for a temporary WarpStream account, start local Kafka, Schema Registry and Tableflow Agents, switch on Events, and connect to the hosted WarpStream control plane so the console works. The difference:
 
@@ -14,14 +17,19 @@ Both are rate-limited, ephemeral and unsuitable for benchmarks. For CI, the docs
 
 ## 1. Pre-flight (always, before running anything)
 
-1. Detect the OS and architecture (`uname -sm`). The documented builds are Linux and macOS, amd64 and arm64. On Windows, say that native Windows isn't documented; offer the Docker route, and say WSL may work but isn't confirmed.
-2. Check for an existing install: `command -v warpstream || ls ~/.warpstream/warpstream`. If present, run `warpstream version` and skip to step 3.
+Run each check below exactly as written, one command per call, with no `||`, `&&`, pipes, loops or `$VARIABLES`. The plugin pre-approves these exact commands, so the user isn't asked to approve each one; combined or rewritten commands need approval.
+
+1. Detect the OS and architecture: `uname -sm`. The documented builds are Linux and macOS, amd64 and arm64. On Windows, say that native Windows isn't documented; offer the Docker route, and say WSL may work but isn't confirmed.
+2. Check for an existing install: `which warpstream`. If that finds nothing, try `~/.warpstream/warpstream version` (installed but not on the PATH yet). If found, run `warpstream version`.
+   - **Old CLI:** if `version` isn't a recognised command, or `warpstream demo -h` doesn't list a `-timeout` flag, the CLI predates this guide. Tell the user and offer to update it before continuing (rerun the install script, or `brew upgrade warpstream` if they used Homebrew). Don't carry on with an old build.
+   - If it's installed and current, skip to step 4.
 3. If it isn't installed, explain what will happen and **ask before running anything**:
-   - The install script downloads the WarpStream Agent/CLI binary into `~/.warpstream` and prints a line to add to your shell profile:
+   - The install script downloads the WarpStream Agent/CLI binary into `~/.warpstream` and **appends a PATH line to your shell profile** (`~/.zshrc`, `~/.bashrc`, `~/.profile` or a fish config, whichever it finds). Say this plainly when asking; don't promise the profile won't be touched:
      `curl https://console.warpstream.com/install.sh | bash`
-   - Alternatives if they'd rather not pipe a script to a shell: Homebrew (`brew tap warpstreamlabs/homebrew-tap && brew install warpstreamlabs/homebrew-tap/warpstream`), a direct binary download, or Docker. Look up the current commands with the docs MCP (`fetch` on https://docs.warpstream.com/warpstream/getting-started/install-the-warpstream-agent) rather than guessing.
+   - Afterwards, use `~/.warpstream/warpstream` directly until the user opens a new terminal.
+   - Alternatives if they'd rather not pipe a script to a shell or have their profile edited: Homebrew (`brew tap warpstreamlabs/homebrew-tap && brew install warpstreamlabs/homebrew-tap/warpstream`), a direct binary download, or Docker. Look up the current commands with the docs MCP (`fetch` with `id` set to https://docs.warpstream.com/warpstream/getting-started/install-the-warpstream-agent) rather than guessing.
    - If they decline, don't push. Offer Docker, or point them to the install page and continue with concepts or an assessment.
-4. Check the ports are free. Run `warpstream demo -h` (or `playground -h`) to see the port flags and defaults: Kafka (default 9092), Schema Registry (default 9094), and three internal HTTP ports. Check **every** one with `lsof -nP -iTCP:<port> -sTCP:LISTEN` (Linux: `ss -ltnp`); a clash on any of them stops startup. If one is taken (often a local Kafka, Redpanda or an earlier WarpStream run), offer to stop that process (only if the user confirms) or move WarpStream to free ports with the matching override flags.
+4. Check the ports are free. Run `warpstream demo -h` (or `warpstream playground -h`) to see the port flags and defaults: Kafka (default 9092), Schema Registry (default 9094), and three internal HTTP ports (defaults 8080, 8070 and 8081). Check **every** one in a single command, for example `lsof -nP -iTCP:9092 -iTCP:9094 -iTCP:8080 -iTCP:8070 -iTCP:8081 -sTCP:LISTEN` (Linux without `lsof`: `ss -ltnp`). Any port listed in the output is taken; empty output means all are free. Ignore the exit code: `lsof` exits 1 whenever any of the ports is free. A clash on any port stops startup. If one is taken (often a local Kafka, Redpanda or an earlier WarpStream run), offer to stop that process (only if the user confirms) or move WarpStream to free ports with the matching override flags.
 
 ## 2. Run it
 
@@ -29,9 +37,10 @@ Both are rate-limited, ephemeral and unsuitable for benchmarks. For CI, the docs
 - **Choose the timeout before starting.** Each mode stops itself after `-timeout`; check `-h` for the defaults (at the time of writing, 1 hour for demo and 4 hours for playground). The timeout can't be extended once running, so set it up front: keep the default for a quick look, and if the user plans a longer session (several exercises, building an app), pass a longer value such as `-timeout 6h`. The temporary account itself can expire sooner (the docs give 12 hours for demo accounts and "a few hours" for playground), so don't promise more than the default.
 - In Claude Code, run the command **in the background** (it runs until its timeout or until stopped) and read its output: `warpstream demo` or `warpstream playground`. Add flags only when needed (ports, `-timeout`). Note the exact command and flags you used; you need them to restart.
 - Without a shell (for example in Claude chat), give the user the exact command to run in their terminal and ask them to paste the output.
-- Wait for the startup output, then confirm the cluster is reachable:
+- Give it 15–30 seconds, then read the output so far. Don't wait for a particular line of text: the wording varies between modes and versions. Once the output shows the console link or the Kafka port, confirm the cluster is reachable:
   `warpstream kcmd -type diagnose-connection -bootstrap-host localhost -bootstrap-port 9092`
-- **Work out when it stops.** The CLI prints the timeout at startup ("will shutdown automatically after: ..."). Add it to the start time (`date`) to get a clock time in the user's timezone.
+  If that fails, read the output again for an error (see Troubleshoot) before retrying.
+- **Work out when it stops.** Run `date` right after starting it. The CLI prints the timeout near the start of its output, in a line ending `shutdown after: <duration>` (demo, for example: `Demo will automatically shutdown after: 1h0m0s`). If you can't find it, use the `-timeout` you passed or the default from `-h`. Add it to the start time to get a clock time in the user's timezone.
 
 ## 3. Orient the user
 
@@ -67,7 +76,8 @@ Signs it has stopped: the background task has ended, the CLI printed a shutdown 
 | Symptom | What to do |
 |---|---|
 | `panic: ... listen tcp :<port>: bind: address already in use` | The message names the port. Find its owner (`lsof -nP -iTCP:<port> -sTCP:LISTEN`); stop it if the user agrees, or rerun with that port's override flag from `-h` (and update client settings if it's the Kafka or Schema Registry port) |
-| `warpstream: command not found` right after install | The shell profile hasn't been reloaded. Run `~/.warpstream/warpstream` directly or source the profile line the installer printed |
+| `warpstream: command not found` right after install | The shell profile hasn't been reloaded. Run `~/.warpstream/warpstream` directly; new terminals pick up the PATH line the installer added |
+| `unknown command: version`, or `demo`/`playground` flags missing from `-h` | The CLI is old. Offer to update it: rerun the install script, or `brew upgrade warpstream` |
 | Corporate machine blocks downloaded binaries or `curl \| bash` | Use Docker; the docs have `docker run` commands and a Docker Compose examples repo (https://github.com/warpstreamlabs/warpstream-docker-compose-example) |
 | Client can't connect from inside Docker / to Docker | Follow "Diagnosing Connection Issues" on the docs page "Run the Agents Locally" |
 | Signup or control-plane errors | Check outbound HTTPS access to `*.warpstream.com`; corporate proxies are the usual cause. `warpstream local` works offline but has no console |
@@ -77,17 +87,17 @@ Signs it has stopped: the background task has ended, the CLI printed a shutdown 
 
 When the user is done (or runs `/warpstream-stop`):
 
-1. Stop the demo or playground process you started: stop the background task, or send SIGINT (Ctrl-C). Processes started in the background may ignore SIGINT; if it's still running a few seconds later, send SIGTERM (it shuts down cleanly and deletes its temporary session). If you didn't start it, find it with `pgrep -lf '^(.*/)?warpstream (demo|playground|local)'` (anchored, so it doesn't match the shell that launched it) and confirm with the user before stopping it.
+1. Stop the demo or playground process you started: stop the background task, or send SIGINT (Ctrl-C). Processes started in the background may ignore SIGINT; if it's still running a few seconds later, send SIGTERM (it shuts down cleanly and deletes its temporary session). If you didn't start it, find it with `pgrep -lf '^([^ ]*/)?warpstream (demo|playground|local)'` (this only matches when `warpstream` is the program itself, not a shell whose command line mentions it) and confirm with the user before stopping it.
 2. Confirm the ports are free again (they free up within seconds of SIGINT).
 3. Remind them that in-memory data is gone and the temporary account will expire. If they want to keep going, the next step is a real account: https://console.warpstream.com/signup, then their first cluster in their own cloud (`warpstream-deploy`).
 4. If they say they're finished with WarpStream altogether, offer the cleanup steps in "Uninstall and clean up" in `${CLAUDE_PLUGIN_ROOT}/README.md` (CLI, Docker image, files the plugin wrote, and removing the plugin), and ask before deleting anything.
 
 ## Progress log
 
-**Progress log:** if `warpstream-playground/PROGRESS.md` exists in the working directory, or a demo or playground was started in this session, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. `warpstream-summary` reads this log.
+**Progress log (silent; skip this section entirely, without comment, unless `warpstream-playground/PROGRESS.md` exists in the working directory or a demo or playground was started in this session).** When it applies, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. Never tell the user you did or didn't write to the log unless they ask. `warpstream-summary` reads this log.
 
 Log: each start or restart (mode, ports if not default, stop time), each stop, and any startup problem and its fix.
 
 ## Rules
 
-- Never install software, stop processes you didn't start, or change shell profiles without asking.
+- Never install software, stop processes you didn't start, or change shell profiles without asking. The install script edits the shell profile, so asking to run it covers that; say so when you ask.

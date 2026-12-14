@@ -1,15 +1,18 @@
 ---
 name: warpstream-clients
 description: Write or configure Kafka producer and consumer code for WarpStream in Python, Java, Go or Node.js with WarpStream's recommended client settings, or point an existing project or Kafka tool (Kafka Connect, Flink, Spark, kcat, a Kafka UI, and others) at a local WarpStream cluster. Use when the user wants sample code, asks how to connect a Kafka client or app to WarpStream, asks how to use an existing Kafka tool or integration with WarpStream, or asks about client settings, throughput tuning, idempotence or client IDs for WarpStream.
+allowed-tools: mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
 ---
 
 # Kafka clients for WarpStream
+
+Where facts come from, in order: (1) the `warpstream-docs` MCP server (`search`, then `fetch` with the result's `id` or a docs URL as `id`); (2) warpstream.com (WebFetch a page, or WebSearch with `site:warpstream.com`) when the docs don't cover it; (3) your own knowledge only as a last resort, flagged as possibly out of date.
 
 WarpStream speaks the Kafka protocol, so standard Kafka clients work unchanged: set the bootstrap server and go. A few settings matter more than with Apache Kafka because WarpStream writes to object storage (higher per-request latency, so throughput depends on concurrency and batch size).
 
 ## 1. Get the current recommended settings
 
-The recommended values change over time, so don't write them from memory. Fetch the page with the `warpstream-docs` MCP:
+The recommended values change over time, so don't write them from memory. Fetch the page with the `warpstream-docs` MCP (pass each URL as the `id` argument; `fetch` has no `url` argument):
 
 - `fetch` https://docs.warpstream.com/warpstream/kafka/configure-kafka-client/tuning-for-performance (per-client settings tables)
 - `fetch` https://docs.warpstream.com/warpstream/kafka/configure-kafka-client/known-issues when idempotence, transactions or a specific client's behavior comes up
