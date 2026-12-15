@@ -16,7 +16,25 @@ Whenever you need `${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json`, open it with the
 2. **The website, warpstream.com**, when the docs don't cover it or only partly do: positioning, comparisons, benchmarks, customer stories and blog posts often live only there. Fetch a known page with WebFetch (for example `https://www.warpstream.com/diskless-kafka` for the big-picture "what is diskless Kafka" question, or the comparison pages below), or find one with WebSearch using `site:warpstream.com <terms>`.
 3. **Your own knowledge, last.** Only if neither source covers it. Say that you couldn't find it in the docs or on the website, and flag the answer as possibly out of date. Never quote numbers (latency, cost, limits) from memory.
 
-If the docs and the website disagree, the docs win; if either disagrees with this skill, they win. End the answer with the page(s) you used, as links. The only time to skip the lookup is a short follow-up about something you already looked up in this conversation.
+**Comparisons with a specific platform are the exception to that order.** Always fetch WarpStream's comparison page for that platform first and base the comparison on it, using the docs only for extra detail on the WarpStream side:
+
+| Comparing with | Page |
+|---|---|
+| Apache Kafka (self-hosted) | https://www.warpstream.com/compare/warpstream-vs-apache-kafka |
+| Amazon MSK | https://www.warpstream.com/compare/warpstream-vs-amazon-msk |
+| Redpanda | https://www.warpstream.com/compare/warpstream-vs-redpanda |
+
+These are the only comparison pages. For any other platform (Confluent, Kinesis, Google Cloud Managed Kafka and so on), follow the usual order and say that WarpStream doesn't publish a comparison page for it. Include the comparison page you used in the Sources table.
+
+If the docs and the website disagree, the docs win; if either disagrees with this skill, they win. End the answer with the page(s) you used, in the Sources table below. The only time to skip the lookup is a short follow-up about something you already looked up in this conversation.
+
+When you cite pages, put them at the end of your answer under a **Sources** heading as a two-column table, one row per page:
+
+| Source | Link |
+|---|---|
+| Write path | https://docs.warpstream.com/warpstream/overview/architecture/write-path |
+
+The left column is a short page name (no URL); the right column is the full bare URL, with no markdown link syntax, so the terminal keeps it clickable. Drop `#anchor` fragments unless the section matters. Never list sources inline in a sentence or as `Name (URL), Name (URL)`.
 
 The sections below say how to frame and pitch the explanation.
 
@@ -54,10 +72,7 @@ Say so plainly when it applies:
 
 ## Comparisons with other platforms
 
-For architectural comparisons, follow the lookup order: search the docs first (for the WarpStream side: write path, networking costs, read path), then fetch WarpStream's comparison page on the website for the other platform's side, and link both:
-
-- MSK: https://www.warpstream.com/compare/warpstream-vs-amazon-msk
-- Redpanda: https://www.warpstream.com/compare/warpstream-vs-redpanda
+For architectural comparisons with Apache Kafka, MSK or Redpanda, use the comparison pages listed under "Look it up first". Be fair: describe what each design is good at.
 
 For "diskless topics" in other products (KIP-1150-style designs), the diskless-kafka page explains the difference between a diskless topic type inside a classic cluster and a fully diskless cluster. Be fair: describe what each design is good at.
 

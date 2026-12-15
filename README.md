@@ -87,6 +87,12 @@ node tests/website_harness.mjs > tests/fixtures/website_reference.json
 
 ## Changelog
 
+### 0.1.2
+- Sources: answers end with a **Sources** table (page name and link) instead of an inline list.
+- Comparisons: comparisons with Apache Kafka, Amazon MSK or Redpanda always use WarpStream's comparison pages, including the new Apache Kafka page. Other platforms follow the usual docs, then website, order, and Claude says there's no official comparison page.
+- Cleaner output: command output and query results (topics, consumer groups, Agents, records, DuckDB results) are shown as tables, one per result set, instead of raw or hand-aligned text.
+- Tour: Stop 1 lists topics, consumer groups and Agents as tables, and the tour's read-only cluster commands no longer ask for approval.
+
 ### 0.1.1
 - Fewer permission prompts: each skill pre-approves the read-only commands it runs, the docs search and fetch tools, and reading `pricing.json`. Installing the CLI, starting a cluster and changing data still ask first.
 - Demo: no longer waits for an exact startup message; says the install script edits your shell profile; detects an outdated CLI and offers to update it; the stop search no longer matches the shell that launched the demo.
