@@ -29,13 +29,40 @@ claude --plugin-dir .
 | `/warpstream-deploy` | Guides you from a new account to your first real BYOC cluster in AWS, GCP or Azure: cluster, bucket and permissions, Agents (Helm, Terraform, Docker or ECS), and a first produce and consume |
 | `/warpstream-summary` | Summarizes what you've done (what you ran, concepts, exercises, cost assessment, next steps) in the terminal or as a Markdown file |
 
-You can also just ask, for example "help me get started with WarpStream" or "how does diskless Kafka work?".
+### Example prompts
+
+You don't need the commands; you can just ask. For example:
+
+- "Help me get started with WarpStream."
+- "Run the WarpStream demo and show me what it created."
+- "How does diskless Kafka work, and how is WarpStream different from Apache Kafka?"
+- "We run MSK with about 50 MiB/s of writes and 7 days of retention. What would WarpStream cost, and which tier fits?"
+- "Write a Python producer and consumer for the local playground."
+- "Summarize what I've done so far so I can share it with my team."
 
 The plugin connects Claude to the public WarpStream docs through the `warpstream-docs` MCP server.
 
 ### Cost estimates
 
 `scripts/estimate.py` reproduces the calculator on [warpstream.com/pricing](https://www.warpstream.com/pricing) using the prices in `scripts/pricing.json`. Estimates are not quotes; the pricing page is authoritative.
+
+## What runs on your machine
+
+Everything below happens only when you use the related feature. Claude asks before installing anything, starting a cluster, stopping a process it didn't start, or changing your cloud, and Claude Code asks you to approve any command the plugin hasn't pre-approved.
+
+- **WarpStream CLI.** If it isn't installed, the demo offers to install it with WarpStream's install script (`curl https://console.warpstream.com/install.sh | bash`). The script downloads the CLI to `~/.warpstream` and adds a PATH line to your shell profile. Homebrew and Docker are offered as alternatives.
+- **Local cluster.** `warpstream demo` and `warpstream playground` run in the background on localhost (Kafka 9092, Schema Registry 9094, and internal ports 8080, 8070 and 8081) until their timeout or until you stop them.
+- **Pre-approved read-only checks.** These run without a prompt:
+  - your OS and architecture (`uname`) and the CLI version
+  - whether the ports are free (`lsof` or `ss`)
+  - finding a running demo (`pgrep`)
+  - read-only cluster commands (`warpstream kcmd` to list topics and groups, describe the cluster and read records)
+  - the Schema Registry's subject list (`curl localhost:9094/subjects`)
+- **Cost estimator.** `python3 scripts/estimate.py` runs locally, uses only the Python standard library and makes no network calls.
+- **Exercises.** Create topics, produce records and register schemas on your local cluster, and save rerunnable setup scripts in `warpstream-playground/`.
+- **DuckDB.** The tour and exercises can query the demo's Iceberg table with DuckDB and its `iceberg` extension, after asking before installing either.
+- **Client code.** The clients skill writes example producer and consumer code in your working directory, with the install commands for the Kafka client library you choose (`pip`, Maven/Gradle, `go get`, `npm`).
+- **Deploying.** The deploy skill writes Terraform, Helm values and IAM policies for you to review. It runs commands that create or change cloud resources (`terraform apply`, `helm install`, `aws`, `gcloud`, `az`, `kubectl apply`) only after showing what they do and asking.
 
 ## Data and privacy
 
@@ -86,6 +113,9 @@ node tests/website_harness.mjs > tests/fixtures/website_reference.json
 ```
 
 ## Changelog
+
+### 0.1.3
+- README: example prompts, and a "What runs on your machine" section listing everything the plugin can install, run or change.
 
 ### 0.1.2
 - Sources: answers end with a **Sources** table (page name and link) instead of an inline list.
