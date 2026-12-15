@@ -1,9 +1,12 @@
 ---
 name: warpstream-deploy
 description: Guide a user from a new WarpStream account to their first real BYOC cluster in their own cloud (AWS, GCP or Azure) — create the cluster in the console, set up the object storage bucket and permissions, deploy the Agents with Helm, Terraform, Docker or ECS, and verify produce and consume. Use when the user has signed up (or is about to) and wants to run WarpStream for real, deploy Agents, set up a bucket for WarpStream, or move from the playground to their own cloud.
+allowed-tools: mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
 ---
 
 # Deploy a first real WarpStream cluster (BYOC)
+
+Where facts come from, in order: (1) the `warpstream-docs` MCP server (`search`, then `fetch` with the result's `id` or a docs URL as `id`); (2) warpstream.com (WebFetch a page, or WebSearch with `site:warpstream.com`) when the docs don't cover it; (3) your own knowledge only as a last resort, flagged as possibly out of date.
 
 In BYOC, the WarpStream **Agents** run in the user's cloud account and write to the user's own object storage bucket; WarpStream runs the control plane, which only sees metadata. This skill walks through the first cluster. Look up every command, flag, policy and region with the `warpstream-docs` MCP as you go; deployment details change, so don't write them from memory. The pages to start from:
 
@@ -68,6 +71,6 @@ Point them to the docs for what to add next, and offer to help with any of it:
 
 ## Progress log
 
-**Progress log:** if `warpstream-playground/PROGRESS.md` exists in the working directory, or a demo or playground was started in this session, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. `warpstream-summary` reads this log.
+**Progress log (silent; skip this section entirely, without comment, unless `warpstream-playground/PROGRESS.md` exists in the working directory or a demo or playground was started in this session).** When it applies, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. Never tell the user you did or didn't write to the log unless they ask. `warpstream-summary` reads this log.
 
 Log: each deployment step completed (cluster created, bucket set up, Agents deployed, first produce and consume), with the cloud, region and deployment method. Never log secrets.

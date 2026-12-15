@@ -1,11 +1,24 @@
 ---
 name: warpstream-concepts
 description: Explain how WarpStream and diskless Kafka work — stateless Agents, object storage as both the storage and network layer, zone-aligned clients, no partition leaders, BYOC — and the cost, operational and latency trade-offs, including which workloads aren't a good fit. Use when the user asks how WarpStream works, what diskless Kafka is, how it differs from Apache Kafka, MSK, Confluent or Redpanda architecturally, or whether its latency is acceptable for their use case.
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
 ---
 
 # Diskless Kafka, explained
 
-Primary source: the diskless Kafka page. Fetch `https://www.warpstream.com/diskless-kafka` (and the docs MCP architecture pages: "Write Path", "Read Path", "Service Discovery") when the user wants detail or when you need a specific figure. Don't quote numbers from memory.
+Whenever you need `${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json`, open it with the Read tool (pre-approved), not with a script or shell command.
+
+## Look it up first, in this order
+
+**Before answering any question about how WarpStream works, look it up**, even if you think you know the answer. WarpStream changes quickly, and this skill is only a framing guide, not the source of truth. Check sources in this order, and stop as soon as one answers the question:
+
+1. **The docs.** Search the `warpstream-docs` MCP server (`search`) with the user's question or its key terms. For architecture, the core pages are "Write Path", "Read Path" and "Service Discovery". Then `fetch` the most relevant page or two (pass the search result's `id`, or a full docs URL, as the `id` argument; there is no `url` argument).
+2. **The website, warpstream.com**, when the docs don't cover it or only partly do: positioning, comparisons, benchmarks, customer stories and blog posts often live only there. Fetch a known page with WebFetch (for example `https://www.warpstream.com/diskless-kafka` for the big-picture "what is diskless Kafka" question, or the comparison pages below), or find one with WebSearch using `site:warpstream.com <terms>`.
+3. **Your own knowledge, last.** Only if neither source covers it. Say that you couldn't find it in the docs or on the website, and flag the answer as possibly out of date. Never quote numbers (latency, cost, limits) from memory.
+
+If the docs and the website disagree, the docs win; if either disagrees with this skill, they win. End the answer with the page(s) you used, as links. The only time to skip the lookup is a short follow-up about something you already looked up in this conversation.
+
+The sections below say how to frame and pitch the explanation.
 
 Match depth to the user. Newcomers get the one-paragraph version and a diagram in words; experienced Kafka users get the comparison with classic brokers and the trade-offs.
 
@@ -41,7 +54,7 @@ Say so plainly when it applies:
 
 ## Comparisons with other platforms
 
-For architectural comparisons, use WarpStream's comparison pages and link them:
+For architectural comparisons, follow the lookup order: search the docs first (for the WarpStream side: write path, networking costs, read path), then fetch WarpStream's comparison page on the website for the other platform's side, and link both:
 
 - MSK: https://www.warpstream.com/compare/warpstream-vs-amazon-msk
 - Redpanda: https://www.warpstream.com/compare/warpstream-vs-redpanda
@@ -52,6 +65,6 @@ For costs, hand off to `warpstream-assess`.
 
 ## Progress log
 
-**Progress log:** if `warpstream-playground/PROGRESS.md` exists in the working directory, or a demo or playground was started in this session, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. `warpstream-summary` reads this log.
+**Progress log (silent; skip this section entirely, without comment, unless `warpstream-playground/PROGRESS.md` exists in the working directory or a demo or playground was started in this session).** When it applies, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. Never tell the user you did or didn't write to the log unless they ask. `warpstream-summary` reads this log.
 
 Log: each topic you explained, with the one-line takeaway (for example, whether the default latency fits their use case).

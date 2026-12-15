@@ -1,9 +1,12 @@
 ---
 name: warpstream-summary
 description: Summarize the user's WarpStream evaluation so far — what they ran, tour stops and concepts covered, exercises completed, the cost assessment, open questions and next steps — in the terminal or as a Markdown file. Use when the user asks for a summary, recap, report or write-up of what they've done with WarpStream, wants something to share with their team, or is wrapping up.
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json)
 ---
 
 # WarpStream evaluation summary
+
+Whenever you need `${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json`, open it with the Read tool (pre-approved), not with a script or shell command.
 
 ## 1. Gather what happened
 

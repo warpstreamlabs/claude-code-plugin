@@ -1,9 +1,12 @@
 ---
 name: warpstream-tour
 description: Guided tour of what a local WarpStream demo or playground creates: the BYOC Kafka cluster, the BYOC Schema Registry, the Tableflow cluster and the WarpStream console. Use when the user asks what the demo created, wants a walkthrough or tour, or asks about a specific part ("show me Tableflow", "what's the schema registry for?") of a running demo or playground.
+allowed-tools: Bash(warpstream kcmd -type diagnose-connection *), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
 ---
 
 # Tour of the WarpStream playground
+
+Where facts come from, in order: (1) the `warpstream-docs` MCP server (`search`, then `fetch` with the result's `id` or a docs URL as `id`); (2) warpstream.com (WebFetch a page, or WebSearch with `site:warpstream.com`) when the docs don't cover it; (3) your own knowledge only as a last resort, flagged as possibly out of date.
 
 The tour can be **structured** (the user ran `/warpstream-tour`: go through the stops in order, pausing after each) or **self-paced** (the user asked about one part: go straight to that stop, then offer the next).
 
@@ -45,6 +48,6 @@ Offer one next step based on what they found most interesting: the hands-on exer
 
 ## Progress log
 
-**Progress log:** if `warpstream-playground/PROGRESS.md` exists in the working directory, or a demo or playground was started in this session, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. `warpstream-summary` reads this log.
+**Progress log (silent; skip this section entirely, without comment, unless `warpstream-playground/PROGRESS.md` exists in the working directory or a demo or playground was started in this session).** When it applies, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. Never tell the user you did or didn't write to the log unless they ask. `warpstream-summary` reads this log.
 
 Log: each stop the user went through, with what they found most useful.

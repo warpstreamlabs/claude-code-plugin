@@ -44,6 +44,7 @@ The plugin doesn't collect, store or send any data about you or your usage. Ther
 What does leave your machine, and only when you use the related feature:
 
 - **Docs questions** go to WarpStream's public documentation server (`docs.warpstream.com`) through the `warpstream-docs` MCP server.
+- **Questions the docs don't cover** may fetch public pages from `warpstream.com`, or run a web search limited to `site:warpstream.com` through Claude's web search tool.
 - **The local demo and playground** connect to WarpStream's control plane and create a temporary account, as the WarpStream CLI does when you run it yourself. Your records stay on your machine.
 - **Deploying a real cluster** uses your WarpStream account and your own cloud account, with your approval for each change.
 
@@ -85,6 +86,11 @@ node tests/website_harness.mjs > tests/fixtures/website_reference.json
 ```
 
 ## Changelog
+
+### 0.1.1
+- Fewer permission prompts: each skill pre-approves the read-only commands it runs, the docs search and fetch tools, and reading `pricing.json`. Installing the CLI, starting a cluster and changing data still ask first.
+- Demo: no longer waits for an exact startup message; says the install script edits your shell profile; detects an outdated CLI and offers to update it; the stop search no longer matches the shell that launched the demo.
+- Answers come from the docs first, then warpstream.com, and only then from Claude's own knowledge (flagged as possibly out of date). Concepts always looks things up before answering and links the pages it used.
 
 ### 0.1.0
 - Initial release.

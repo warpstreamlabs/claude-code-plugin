@@ -1,9 +1,14 @@
 ---
 name: warpstream-exercises
 description: Hands-on exercises against a local WarpStream demo or playground — produce and consume, register schemas and see Schema Validation reject a bad record, materialize a topic as an Iceberg table with Tableflow and evolve its schema, build an Orbit replication pipeline as a migration rehearsal, and use Diagnostics and Events to find a deliberately caused problem. Use when the user wants to practice, try a feature hands-on, or asks "what can I do next" with a cluster running.
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
 ---
 
 # WarpStream hands-on exercises
+
+Where facts come from, in order: (1) the `warpstream-docs` MCP server (`search`, then `fetch` with the result's `id` or a docs URL as `id`); (2) warpstream.com (WebFetch a page, or WebSearch with `site:warpstream.com`) when the docs don't cover it; (3) your own knowledge only as a last resort, flagged as possibly out of date.
+
+Whenever you need `${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json`, open it with the Read tool (pre-approved), not with a script or shell command.
 
 Each exercise is self-contained, takes roughly 5–15 minutes, and runs against the local demo or playground. Before starting, check a cluster is running; if not, start one with the `warpstream-demo` skill (playground mode is best for exercises).
 
