@@ -1,7 +1,7 @@
 ---
 name: warpstream-getting-started
 description: Entry point for anyone new to WarpStream. Use when the user asks to get started with, try, evaluate, learn about or "kick the tires" on WarpStream or diskless Kafka, or asks what WarpStream is, and no more specific WarpStream skill clearly applies. Asks one routing question, then hands off to the demo, tour, exercises, clients, concepts or assessment skills.
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com)
 ---
 
 # Getting started with WarpStream
@@ -45,5 +45,5 @@ Adjust depth to the persona: skip Kafka basics for experienced users; define ter
 ## Sources of truth
 
 - Product facts: look them up rather than relying on memory, because WarpStream changes quickly. Check, in order: (1) the `warpstream-docs` MCP server (`search` to find pages; `fetch` to read one in full, passing the search result's `id` or a full docs URL as `id`); (2) warpstream.com (WebFetch a page, or WebSearch with `site:warpstream.com`) when the docs don't cover it; (3) your own knowledge only as a last resort, flagged as possibly out of date. List the pages you used at the end under a **Sources** heading as a two-column table with the headings `| Source | Link |`: short page name on the left, full bare URL on the right (no markdown link syntax, no inline lists of sources).
-- Comparisons with a specific platform come from WarpStream's comparison pages, whatever the usual order: Apache Kafka https://www.warpstream.com/compare/warpstream-vs-apache-kafka, Amazon MSK https://www.warpstream.com/compare/warpstream-vs-amazon-msk, Redpanda https://www.warpstream.com/compare/warpstream-vs-redpanda. No other platform has one; for others (Confluent, for example), follow the usual order and say there's no official comparison page.
+- Comparisons with a specific platform come from WarpStream's comparison pages, read with WebFetch (not the docs `fetch` tool), whatever the usual order: Apache Kafka https://www.warpstream.com/compare/warpstream-vs-apache-kafka, Amazon MSK https://www.warpstream.com/compare/warpstream-vs-amazon-msk, Redpanda https://www.warpstream.com/compare/warpstream-vs-redpanda. No other platform has one; for others (Confluent, for example), follow the usual order and say there's no official comparison page.
 - Prices, tier features and limits come from `${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json`, never from memory.

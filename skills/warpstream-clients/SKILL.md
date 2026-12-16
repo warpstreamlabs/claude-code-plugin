@@ -1,7 +1,7 @@
 ---
 name: warpstream-clients
 description: Write or configure Kafka producer and consumer code for WarpStream in Python, Java, Go or Node.js with WarpStream's recommended client settings, or point an existing project or Kafka tool (Kafka Connect, Flink, Spark, kcat, a Kafka UI, and others) at a local WarpStream cluster. Use when the user wants sample code, asks how to connect a Kafka client or app to WarpStream, asks how to use an existing Kafka tool or integration with WarpStream, or asks about client settings, throughput tuning, idempotence or client IDs for WarpStream.
-allowed-tools: mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
+allowed-tools: mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com)
 ---
 
 # Kafka clients for WarpStream
@@ -10,7 +10,7 @@ allowed-tools: mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warps
 
 Where facts come from, in order: (1) the `warpstream-docs` MCP server (`search`, then `fetch` with the result's `id` or a docs URL as `id`); (2) warpstream.com (WebFetch a page, or WebSearch with `site:warpstream.com`) when the docs don't cover it; (3) your own knowledge only as a last resort, flagged as possibly out of date.
 
-**Comparisons with a specific platform are the exception to that order.** Always fetch WarpStream's comparison page for that platform first and base the comparison on it, using the docs only for extra detail on the WarpStream side:
+**Comparisons with a specific platform are the exception to that order.** Always read WarpStream's comparison page for that platform first, with WebFetch (these pages are on warpstream.com, so the docs `fetch` tool can't open them), and base the comparison on it, using the docs only for extra detail on the WarpStream side:
 
 | Comparing with | Page |
 |---|---|

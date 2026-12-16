@@ -50,7 +50,7 @@ The plugin connects Claude to the public WarpStream docs through the `warpstream
 
 Everything below happens only when you use the related feature. Claude asks before installing anything, starting a cluster, stopping a process it didn't start, or changing your cloud, and Claude Code asks you to approve any command the plugin hasn't pre-approved.
 
-- **WarpStream CLI.** If it isn't installed, the demo offers to install it with WarpStream's install script (`curl https://console.warpstream.com/install.sh | bash`). The script downloads the CLI to `~/.warpstream` and adds a PATH line to your shell profile. Homebrew and Docker are offered as alternatives.
+- **WarpStream CLI.** If it isn't installed, the demo offers to install it using the method you choose from WarpStream's install docs (https://docs.warpstream.com/warpstream/getting-started/install-the-warpstream-agent): the install script, Homebrew, a direct download or Docker. The install script puts the CLI in `~/.warpstream` and adds a PATH line to your shell profile.
 - **Local cluster.** `warpstream demo` and `warpstream playground` run in the background on localhost (Kafka 9092, Schema Registry 9094, and internal ports 8080, 8070 and 8081) until their timeout or until you stop them.
 - **Pre-approved read-only checks.** These run without a prompt:
   - your OS and architecture (`uname`) and the CLI version
@@ -113,6 +113,13 @@ node tests/website_harness.mjs > tests/fixtures/website_reference.json
 ```
 
 ## Changelog
+
+### 0.1.4
+- Installing the CLI: the demo takes the install commands from WarpStream's install docs and asks which method you want (install script, Homebrew, direct download or Docker), instead of the plugin containing an install command.
+- Fewer blanket pre-approvals, to meet the Claude plugin directory's rules: web searches and the cost estimator now ask for approval, and the CLI version check is pre-approved only as the exact command.
+- Fewer prompts and cleaner output in the demo: the port check no longer shows a red "exit code 1", and the demo waits for startup with the cluster health check and reads its output directly instead of running `sleep` and `cat`.
+- The progress log is written with Claude's file-editing tool (pre-approved for that one file) instead of shell commands.
+- Comparison pages on warpstream.com are opened with web fetch on the first try.
 
 ### 0.1.3
 - README: example prompts, and a "What runs on your machine" section listing everything the plugin can install, run or change.

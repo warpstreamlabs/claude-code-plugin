@@ -1,7 +1,7 @@
 ---
 name: warpstream-exercises
 description: Hands-on exercises against a local WarpStream demo or playground — produce and consume, register schemas and see Schema Validation reject a bad record, materialize a topic as an Iceberg table with Tableflow and evolve its schema, build an Orbit replication pipeline as a migration rehearsal, and use Diagnostics and Events to find a deliberately caused problem. Use when the user wants to practice, try a feature hands-on, or asks "what can I do next" with a cluster running.
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), Edit(warpstream-playground/PROGRESS.md), Write(warpstream-playground/PROGRESS.md)
 ---
 
 # WarpStream hands-on exercises
@@ -10,7 +10,7 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_wa
 
 Where facts come from, in order: (1) the `warpstream-docs` MCP server (`search`, then `fetch` with the result's `id` or a docs URL as `id`); (2) warpstream.com (WebFetch a page, or WebSearch with `site:warpstream.com`) when the docs don't cover it; (3) your own knowledge only as a last resort, flagged as possibly out of date.
 
-**Comparisons with a specific platform are the exception to that order.** Always fetch WarpStream's comparison page for that platform first and base the comparison on it, using the docs only for extra detail on the WarpStream side:
+**Comparisons with a specific platform are the exception to that order.** Always read WarpStream's comparison page for that platform first, with WebFetch (these pages are on warpstream.com, so the docs `fetch` tool can't open them), and base the comparison on it, using the docs only for extra detail on the WarpStream side:
 
 | Comparing with | Page |
 |---|---|
@@ -58,7 +58,7 @@ warpstream-playground/
 - Make scripts safe to rerun: tolerate "already exists" errors, and read ports from environment variables with the defaults (`KAFKA_PORT=${KAFKA_PORT:-9092}`, `SR_PORT=${SR_PORT:-9094}`). Use `warpstream kcmd` and `curl` where they're enough; where they aren't (for example, creating a topic with configs), use a small script in the language of the user's client code.
 - Steps that happen in the console (Tableflow tables, Orbit configuration) can't be scripted from here. Save the configuration you used to a file, and list the manual step in `PROGRESS.md`.
 - Update `start.sh` whenever the start command changes, for example when exercise 2 adds `WARPSTREAM_SCHEMA_REGISTRY_URL`.
-- `PROGRESS.md` has the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log` (create them if the file doesn't exist; other WarpStream skills write to it too). After each exercise, tick it off under `## Exercises`, and add a line under `## Log`: `- <YYYY-MM-DD HH:MM> — Exercise <n>: <name> — <what it showed>`.
+- `PROGRESS.md` has the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log` (create them if the file doesn't exist; other WarpStream skills write to it too). Update `PROGRESS.md` with the Edit tool (or Write, to create it), never with `echo`, `printf` or `cat` in the shell; edits to this file are pre-approved. After each exercise, tick it off under `## Exercises`, and add a line under `## Log`: `- <YYYY-MM-DD HH:MM> — Exercise <n>: <name> — <what it showed>`.
 
 ## Restore after a restart
 

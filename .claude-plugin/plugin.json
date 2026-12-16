@@ -1,6 +1,6 @@
 {
   "name": "warpstream",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "A guided first hour with WarpStream: run the local demo, tour the playground, build against it, learn diskless Kafka, and assess fit, tier and cost.",
   "author": {
     "name": "WarpStream",
