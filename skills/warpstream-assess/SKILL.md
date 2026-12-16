@@ -1,14 +1,14 @@
 ---
 name: warpstream-assess
 description: Assess whether WarpStream fits a workload — a short conversational assessment that recommends a WarpStream tier with reasons, estimates monthly cost with the bundled estimator, compares it with Apache Kafka, Amazon MSK (Standard, Express, Serverless), Kinesis and Google Cloud Managed Kafka, outlines a migration, exports a Markdown summary and offers sign-up, sales or a call. Use when the user asks about WarpStream pricing, cost, savings, TCO, which tier or plan they need, comparisons with other platforms' cost, or migrating to WarpStream.
-allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/estimate.py *), Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), Edit(warpstream-playground/PROGRESS.md), Write(warpstream-playground/PROGRESS.md)
 ---
 
 # WarpStream fit, tier and cost assessment
 
 Where facts come from, in order: (1) the `warpstream-docs` MCP server (`search`, then `fetch` with the result's `id` or a docs URL as `id`); (2) warpstream.com (WebFetch a page, or WebSearch with `site:warpstream.com`) when the docs don't cover it; (3) your own knowledge only as a last resort, flagged as possibly out of date.
 
-**Comparisons with a specific platform are the exception to that order.** Always fetch WarpStream's comparison page for that platform first and base the comparison on it, using the docs only for extra detail on the WarpStream side:
+**Comparisons with a specific platform are the exception to that order.** Always read WarpStream's comparison page for that platform first, with WebFetch (these pages are on warpstream.com, so the docs `fetch` tool can't open them), and base the comparison on it, using the docs only for extra detail on the WarpStream side:
 
 | Comparing with | Page |
 |---|---|
@@ -28,7 +28,7 @@ The left column is a short page name (no URL); the right column is the full bare
 
 The bundled estimator reproduces the calculator on warpstream.com/pricing. Prices, tier features and limits live in `${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json`; read it when you need a tier fact, and never state prices or features from memory.
 
-Read pricing.json with the Read tool, and run the estimator as a single `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/estimate.py ...` command on its own (no `;`, `&&`, pipes or extra scripts). The plugin pre-approves exactly those two, so the user isn't asked for permission; anything combined or different needs approval.
+Read pricing.json with the Read tool, and run the estimator as a single `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/estimate.py ...` command on its own (no `;`, `&&`, pipes or extra scripts). Reading pricing.json is pre-approved. Running the estimator asks the user once for approval (they can choose not to be asked again); keeping it to one plain command makes that approval easy to give and reuse.
 
 ## 1. Ask (5–6 questions, conversationally)
 
@@ -118,6 +118,6 @@ For questions or feedback, point them to WarpStream's community Slack: https://c
 
 ## Progress log
 
-**Progress log (silent; skip this section entirely, without comment, unless `warpstream-playground/PROGRESS.md` exists in the working directory or a demo or playground was started in this session).** When it applies, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. Never tell the user you did or didn't write to the log unless they ask. `warpstream-summary` reads this log.
+**Progress log (silent).** When you've finished this skill's main work, check quietly whether `warpstream-playground/PROGRESS.md` exists in the working directory (use the Glob or Read tool; don't mention the check). If it exists, or a demo or playground was started in this session, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. Never tell the user you did or didn't write to the log unless they ask. `warpstream-summary` reads this log. Write to the log with the Edit tool (or Write, to create the file), never with `echo`, `printf` or `cat` in the shell; edits to this one file are pre-approved.
 
 Log: the result: recommended tier and why, the WarpStream monthly estimate, the main comparison, and the assessment file path if you saved one.

@@ -1,7 +1,7 @@
 ---
 name: warpstream-concepts
 description: Explain how WarpStream and diskless Kafka work — stateless Agents, object storage as both the storage and network layer, zone-aligned clients, no partition leaders, BYOC — and the cost, operational and latency trade-offs, including which workloads aren't a good fit. Use when the user asks how WarpStream works, what diskless Kafka is, how it differs from Apache Kafka, MSK, Confluent or Redpanda architecturally, or whether its latency is acceptable for their use case.
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json), mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), Edit(warpstream-playground/PROGRESS.md), Write(warpstream-playground/PROGRESS.md)
 ---
 
 # Diskless Kafka, explained
@@ -16,7 +16,7 @@ Whenever you need `${CLAUDE_PLUGIN_ROOT}/scripts/pricing.json`, open it with the
 2. **The website, warpstream.com**, when the docs don't cover it or only partly do: positioning, comparisons, benchmarks, customer stories and blog posts often live only there. Fetch a known page with WebFetch (for example `https://www.warpstream.com/diskless-kafka` for the big-picture "what is diskless Kafka" question, or the comparison pages below), or find one with WebSearch using `site:warpstream.com <terms>`.
 3. **Your own knowledge, last.** Only if neither source covers it. Say that you couldn't find it in the docs or on the website, and flag the answer as possibly out of date. Never quote numbers (latency, cost, limits) from memory.
 
-**Comparisons with a specific platform are the exception to that order.** Always fetch WarpStream's comparison page for that platform first and base the comparison on it, using the docs only for extra detail on the WarpStream side:
+**Comparisons with a specific platform are the exception to that order.** Always read WarpStream's comparison page for that platform first, with WebFetch (these pages are on warpstream.com, so the docs `fetch` tool can't open them), and base the comparison on it, using the docs only for extra detail on the WarpStream side:
 
 | Comparing with | Page |
 |---|---|
@@ -80,6 +80,6 @@ For costs, hand off to `warpstream-assess`.
 
 ## Progress log
 
-**Progress log (silent; skip this section entirely, without comment, unless `warpstream-playground/PROGRESS.md` exists in the working directory or a demo or playground was started in this session).** When it applies, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. Never tell the user you did or didn't write to the log unless they ask. `warpstream-summary` reads this log.
+**Progress log (silent).** When you've finished this skill's main work, check quietly whether `warpstream-playground/PROGRESS.md` exists in the working directory (use the Glob or Read tool; don't mention the check). If it exists, or a demo or playground was started in this session, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. Never tell the user you did or didn't write to the log unless they ask. `warpstream-summary` reads this log. Write to the log with the Edit tool (or Write, to create the file), never with `echo`, `printf` or `cat` in the shell; edits to this one file are pre-approved.
 
 Log: each topic you explained, with the one-line takeaway (for example, whether the default latency fits their use case).

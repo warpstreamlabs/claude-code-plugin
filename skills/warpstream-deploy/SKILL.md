@@ -1,7 +1,7 @@
 ---
 name: warpstream-deploy
 description: Guide a user from a new WarpStream account to their first real BYOC cluster in their own cloud (AWS, GCP or Azure) — create the cluster in the console, set up the object storage bucket and permissions, deploy the Agents with Helm, Terraform, Docker or ECS, and verify produce and consume. Use when the user has signed up (or is about to) and wants to run WarpStream for real, deploy Agents, set up a bucket for WarpStream, or move from the playground to their own cloud.
-allowed-tools: mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), WebSearch
+allowed-tools: mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warpstream_warpstream-docs__fetch, WebFetch(domain:www.warpstream.com), WebFetch(domain:warpstream.com), Edit(warpstream-playground/PROGRESS.md), Write(warpstream-playground/PROGRESS.md)
 ---
 
 # Deploy a first real WarpStream cluster (BYOC)
@@ -10,7 +10,7 @@ allowed-tools: mcp__plugin_warpstream_warpstream-docs__search, mcp__plugin_warps
 
 Where facts come from, in order: (1) the `warpstream-docs` MCP server (`search`, then `fetch` with the result's `id` or a docs URL as `id`); (2) warpstream.com (WebFetch a page, or WebSearch with `site:warpstream.com`) when the docs don't cover it; (3) your own knowledge only as a last resort, flagged as possibly out of date.
 
-**Comparisons with a specific platform are the exception to that order.** Always fetch WarpStream's comparison page for that platform first and base the comparison on it, using the docs only for extra detail on the WarpStream side:
+**Comparisons with a specific platform are the exception to that order.** Always read WarpStream's comparison page for that platform first, with WebFetch (these pages are on warpstream.com, so the docs `fetch` tool can't open them), and base the comparison on it, using the docs only for extra detail on the WarpStream side:
 
 | Comparing with | Page |
 |---|---|
@@ -91,6 +91,6 @@ Point them to the docs for what to add next, and offer to help with any of it:
 
 ## Progress log
 
-**Progress log (silent; skip this section entirely, without comment, unless `warpstream-playground/PROGRESS.md` exists in the working directory or a demo or playground was started in this session).** When it applies, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. Never tell the user you did or didn't write to the log unless they ask. `warpstream-summary` reads this log.
+**Progress log (silent).** When you've finished this skill's main work, check quietly whether `warpstream-playground/PROGRESS.md` exists in the working directory (use the Glob or Read tool; don't mention the check). If it exists, or a demo or playground was started in this session, add a line under its `## Log` heading: `- <YYYY-MM-DD HH:MM> — <Area>: <what> — <one-line takeaway or result>`. If the file doesn't exist yet, create it with the headings `# WarpStream progress`, `## Exercises`, `## Manual console steps to redo after a restart` and `## Log`. Don't create it just for a one-off question. Never tell the user you did or didn't write to the log unless they ask. `warpstream-summary` reads this log. Write to the log with the Edit tool (or Write, to create the file), never with `echo`, `printf` or `cat` in the shell; edits to this one file are pre-approved.
 
 Log: each deployment step completed (cluster created, bucket set up, Agents deployed, first produce and consume), with the cloud, region and deployment method. Never log secrets.
